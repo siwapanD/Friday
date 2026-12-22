@@ -6,6 +6,7 @@ import { consumeClaudeResetGrant } from "open-sse/services/usage.js";
 import { buildClearModelLocksUpdate } from "open-sse/services/accountFallback.js";
 import { resolveConnectionProxyConfig } from "@/lib/network/connectionProxy";
 import { refreshAndUpdateCredentials } from "../route.js";
+import { invalidateResetCards } from "@/lib/resetCards/cache.js";
 
 // Spend one free Claude "limit reset" grant (irreversible)
 export async function POST(request, { params }) {
@@ -32,6 +33,7 @@ export async function POST(request, { params }) {
     const result = await consumeClaudeResetGrant(connection.accessToken, grantId, proxyOptions);
 
     if (result.ok) {
+      invalidateResetCards();
       try {
         // A consumed reset grant frees the Claude windows immediately; drop the
         // stored model locks so requests do not wait for the old reset deadline.

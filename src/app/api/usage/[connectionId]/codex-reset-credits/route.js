@@ -6,6 +6,7 @@ import { consumeCodexRateLimitResetCredit, getCodexRateLimitResetCredits } from 
 import { buildClearModelLocksUpdate } from "open-sse/services/accountFallback.js";
 import { resolveConnectionProxyConfig } from "@/lib/network/connectionProxy";
 import { refreshAndUpdateCredentials } from "../route.js";
+import { invalidateResetCards } from "@/lib/resetCards/cache.js";
 
 const AUTH_EXPIRED_PATTERNS = ["expired", "authentication", "unauthorized", "401", "re-authorize"];
 
@@ -158,6 +159,7 @@ export async function POST(request, { params }) {
     }
 
     if (consumeResult.ok) {
+      invalidateResetCards();
       try {
         await clearLocalRateLimitLocks(connection);
       } catch (error) {

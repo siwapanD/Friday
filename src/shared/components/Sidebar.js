@@ -22,6 +22,7 @@ const navItems = [
   { href: "/dashboard/combos", label: "Combo & Vision Adapter", icon: "layers" },
   { href: "/dashboard/usage", label: "Usage", icon: "bar_chart" },
   { href: "/dashboard/quota", label: "Quota Tracker", icon: "data_usage" },
+  { href: "/dashboard/notifications", label: "Notifications", icon: "notifications" },
   { href: "/dashboard/token-saver", label: "Token Saver", icon: "savings" },
   // { href: "/dashboard/pxpipe", label: "PXPIPE", icon: "image" },
   { href: "/dashboard/cli-tools", label: "CLI Tools", icon: "terminal" },
@@ -43,6 +44,7 @@ export default function Sidebar({ onClose }) {
   const [updateInfo, setUpdateInfo] = useState(null);
   const [enableTranslator, setEnableTranslator] = useState(false);
   const { copied, copy } = useCopyToClipboard(2000);
+  const [alertCount, setAlertCount] = useState(0);
 
   const INSTALL_CMD = UPDATER_CONFIG.installCmdLatest;
 
@@ -51,6 +53,14 @@ export default function Sidebar({ onClose }) {
       if (data?.enableTranslator) setEnableTranslator(true);
     });
   }, []);
+
+  // Reset cards needing attention (server caches the provider calls)
+  useEffect(() => {
+    fetch("/api/usage/reset-cards")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setAlertCount(data?.alertCount || 0))
+      .catch(() => {});
+  }, [pathname]);
 
   // Lazy check for new Friday Proxy version in background after initial render
   useEffect(() => {
@@ -138,6 +148,11 @@ export default function Sidebar({ onClose }) {
                 {item.icon}
               </span>
               <span className="text-[13px] font-medium">{item.label}</span>
+              {item.href === "/dashboard/notifications" && alertCount > 0 && (
+                <span className="ml-auto rounded-full bg-red-500 px-1.5 text-[10px] font-semibold leading-4 text-white" aria-label={`${alertCount} alerts`}>
+                  {alertCount}
+                </span>
+              )}
             </Link>
           ))}
 

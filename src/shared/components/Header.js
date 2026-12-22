@@ -99,6 +99,13 @@ const getPageInfo = (pathname) => {
       icon: "vpn_key",
       breadcrumbs: [],
     };
+  if (pathname.includes("/notifications"))
+    return {
+      title: "Notifications",
+      description: "Reset cards: what expires first and what to use first",
+      icon: "notifications",
+      breadcrumbs: [],
+    };
   if (pathname.includes("/quota"))
     return {
       title: "Quota Tracker",

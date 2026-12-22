@@ -1,3 +1,9 @@
+# v9.1.0 (2026-12-22)
+
+## Features
+- New **Notifications** menu lists every unspent Claude and Codex reset card, when each expires, and which to use first.
+- The menu shows how many cards are expiring within 3 days or can be used on a limited account now.
+
 # v9.0.1 (2026-12-22)
 
 ## Changes
