@@ -110,6 +110,18 @@ docker pull decolua/9router:0.5.81
 
 # 🛠 For Developers
 
+## Friday Proxy: production and development stacks
+
+| | Production | Development |
+|---|---|---|
+| File | `docker-compose.yml` | `docker-compose.dev.yml` |
+| Start | `docker compose pull && docker compose up -d` | `docker compose -f docker-compose.dev.yml up` |
+| URL | http://localhost:20128 | http://localhost:20127 |
+| Code | released image `ghcr.io/siwapand/friday` | mounted, reloads on save |
+| Data | `9router-data` volume | `friday-dev_data` volume |
+
+The development stack starts with an empty database and listens on this machine only.
+
 ## Build image locally (test)
 
 ```bash

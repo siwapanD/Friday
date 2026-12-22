@@ -1,3 +1,10 @@
+# v9.0.1 (2026-12-22)
+
+## Changes
+- `docker compose` now runs the published image `ghcr.io/siwapand/friday` instead of building locally.
+- Added `docker-compose.dev.yml`, a separate development stack with hot reload on port 20127.
+- The update command shown in the dashboard now pulls the new image.
+
 # v9.0.0 (2026-12-22)
 
 ## Changes

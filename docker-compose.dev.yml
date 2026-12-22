@@ -1,0 +1,36 @@
+# Development stack with hot reload, kept apart from the production one in
+# docker-compose.yml: own project, container, port and data volume.
+#
+#   docker compose -f docker-compose.dev.yml up
+name: friday-dev
+
+services:
+  app:
+    image: node:22.23.4-alpine
+    container_name: friday-dev
+    working_dir: /app
+    command: sh -c "npm install --no-package-lock && npm run dev -- --hostname 0.0.0.0"
+    ports:
+      # Loopback only: a dev server should not be reachable from the network.
+      - "127.0.0.1:20127:20127"
+    volumes:
+      - .:/app
+      # Linux builds of dependencies and Next output stay out of the checkout.
+      - node_modules:/app/node_modules
+      - next:/app/.next
+      - data:/data
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: development
+      DATA_DIR: /data
+      PORT: "20127"
+      BASE_URL: http://localhost:20127
+      NEXT_PUBLIC_BASE_URL: http://localhost:20127
+      NEXT_TELEMETRY_DISABLED: "1"
+
+volumes:
+  node_modules:
+  next:
+  data:

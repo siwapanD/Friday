@@ -17,7 +17,7 @@ export const GITHUB_CONFIG = {
 export const UPDATER_CONFIG = {
   npmPackageName: "9router",
   installCmd: "npm i -g 9router",
-  installCmdLatest: "git pull origin master && docker compose up -d --build 9router",
+  installCmdLatest: "git pull origin master && docker compose pull 9router && docker compose up -d 9router",
   shutdownCountdownSec: 3,
   exitDelayMs: 500,
   statusPort: 20129,
