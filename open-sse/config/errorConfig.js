@@ -86,6 +86,10 @@ export const ERROR_RULES = [
   { text: "quota exceeded",           backoff: true },
   { text: "insufficient credit",      backoff: true },
   { text: "credit balance is too low", backoff: true },
+  // Anthropic bills third-party-app traffic on an OAuth account to extra usage
+  // and answers HTTP 400 when there is none to draw on. Another account or combo
+  // member may still serve the request.
+  { text: "third-party apps now draw from your extra usage", backoff: true },
   { text: "capacity",                 backoff: true },
   { text: "overloaded",               backoff: true },
 

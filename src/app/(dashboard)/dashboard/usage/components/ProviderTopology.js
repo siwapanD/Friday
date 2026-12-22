@@ -104,7 +104,7 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
-// Center 9Router node — pulse/glow on card only (no expanding rings)
+// Center Friday Proxy node — pulse/glow on card only (no expanding rings)
 function RouterNode({ data }) {
   const powering = (data.activeCount || 0) > 0;
   return (
@@ -123,13 +123,13 @@ function RouterNode({ data }) {
 
       <img
         src="/favicon.svg"
-        alt="9Router"
+        alt="Friday Proxy"
         className={`w-6 h-6 mr-2 ${powering ? "topology-router-icon" : ""}`}
         loading="lazy"
         decoding="async"
       />
       <span className={`text-sm font-bold ${powering ? "topology-router-label text-primary" : "text-text-main"}`}>
-        9Router
+        Friday Proxy
       </span>
       {data.activeCount > 0 && (
         <span className="topology-router-badge ml-2 px-1.5 py-0.5 rounded-full bg-brand-600 text-white text-xs font-bold tabular-nums">
@@ -280,7 +280,7 @@ const unmeasuredNodeIds = (s) => {
 // right after that observer already reported the current size, nothing ever
 // fires again: the node stays `visibility: hidden` and its edges are never
 // drawn, while the DOM element itself has a perfectly good size. Seen as
-// "canvas blank, only the 9Router chip comes back on a request" (the router's
+// "canvas blank, only the Friday Proxy chip comes back on a request" (the router's
 // badge changes its size; provider chips never change size). If nodes are
 // still unmeasured after a short grace period, measure them straight from the
 // DOM instead of waiting for a resize that will not come.

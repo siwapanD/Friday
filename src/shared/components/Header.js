@@ -109,7 +109,7 @@ const getPageInfo = (pathname) => {
   if (pathname.includes("/mitm"))
     return {
       title: "MITM Proxy",
-      description: "Intercept CLI tool traffic and route through 9Router",
+      description: "Intercept CLI tool traffic and route through Friday Proxy",
       icon: "security",
       breadcrumbs: [],
     };
@@ -137,7 +137,7 @@ const getPageInfo = (pathname) => {
   if (pathname.includes("/skills"))
     return {
       title: "Agent Skills",
-      description: "Copy a link and paste to your AI to use 9Router — no install needed",
+      description: "Copy a link and paste to your AI to use Friday Proxy — no install needed",
       icon: "extension",
       breadcrumbs: [],
     };

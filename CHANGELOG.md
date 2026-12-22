@@ -1,3 +1,10 @@
+# v9.0.0 (2026-12-22)
+
+## Changes
+- 9Router is now **Friday Proxy**, based on 9Router v0.6.5.
+- The new-version notice and changelog now come from `siwapanD/Friday`.
+- An OAuth request rejected for lack of extra usage now falls back to the next account or combo model.
+
 # v0.6.5 (2026-12-22)
 
 ## Features

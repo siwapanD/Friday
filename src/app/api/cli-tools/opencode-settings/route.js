@@ -21,7 +21,7 @@ const ALIAS_TO_PROVIDER_ID = {
   ...ALIAS_TO_ID,
 };
 
-// opencode "variants" built from the levels 9Router itself offers for a model
+// opencode "variants" built from the levels Friday Proxy itself offers for a model
 // ("alias/model" → same set as the dashboard picker). Returns null when the
 // model has no reasoning levels, so nothing is written for it.
 const buildEffortVariants = (fullModelId) => {
@@ -108,7 +108,7 @@ export async function GET() {
   }
 }
 
-// POST - Apply 9Router as openai-compatible provider (multi-model support)
+// POST - Apply Friday Proxy as openai-compatible provider (multi-model support)
 export async function POST(request) {
   try {
     const { baseUrl, apiKey, model, models, activeModel, subagentModel } = await request.json();
@@ -233,7 +233,7 @@ export async function PATCH(request) {
   }
 }
 
-// DELETE - Remove 9Router provider or specific models from config
+// DELETE - Remove Friday Proxy provider or specific models from config
 export async function DELETE(request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -281,7 +281,7 @@ export async function DELETE(request) {
 
     return NextResponse.json({
       success: true,
-      message: modelToRemove ? `Model "${modelToRemove}" removed` : "9Router settings removed from OpenCode",
+      message: modelToRemove ? `Model "${modelToRemove}" removed` : "Friday Proxy settings removed from OpenCode",
     });
   } catch (error) {
     console.log("Error resetting opencode settings:", error);

@@ -1,17 +1,17 @@
 import https from "https";
 import pkg from "../../../../package.json" with { type: "json" };
 
-const NPM_PACKAGE_NAME = "9router";
-const VERSION_CACHE_TTL_MS = 3600000; // cache npm latest lookup for 1h
+const LATEST_PACKAGE_URL = "https://raw.githubusercontent.com/siwapanD/Friday/refs/heads/master/package.json";
+const VERSION_CACHE_TTL_MS = 3600000; // cache latest-version lookup for 1h
 
 // Survive hot reload; one cache per process
 const versionCache = (global.__npmVersionCache ??= { value: null, fetchedAt: 0 });
 
-// Fetch latest version from npm registry
+// Fetch latest version from the Friday Proxy repo
 function fetchLatestVersion() {
   return new Promise((resolve) => {
     const req = https.get(
-      `https://registry.npmjs.org/${NPM_PACKAGE_NAME}/latest`,
+      LATEST_PACKAGE_URL,
       { timeout: 4000 },
       (res) => {
         let data = "";
